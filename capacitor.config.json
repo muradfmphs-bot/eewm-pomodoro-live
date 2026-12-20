@@ -1,0 +1,6 @@
+{
+  "appId": "com.eeewm.pomodoro",
+  "appName": "Eeewm Pomodoro",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}

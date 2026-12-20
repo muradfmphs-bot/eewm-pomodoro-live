@@ -483,30 +483,40 @@ html, body {
   border-radius: 10px;
 }
 
-/* Fullscreen rotated mode filling phone screen */
+/* Rotate the ENTIRE overlay as one unit so header, clock, and buttons stay aligned */
+.work-overlay.is-rotated {
+  width: 100dvh;
+  height: 100dvw;
+  min-width: 100vh;
+  min-height: 100vw;
+  left: 50%;
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translate(-50%, -50%) rotate(90deg);
+  padding: 12px 18px;
+}
+
 .work-overlay.is-rotated .work-top-bar {
-  opacity: 0.72;
+  opacity: 0.85;
 }
 
 .work-overlay.is-rotated .work-stage {
-  transform: rotate(90deg);
-  width: 100dvh;
-  height: 100dvw;
-  position: fixed;
-  left: 50%;
-  top: 50%;
-  margin-left: -50dvh;
-  margin-top: -50dvw;
-  gap: 18px;
+  gap: 10px;
 }
 
 .work-overlay.is-rotated .wm-time-display {
-  font-size: clamp(5rem, 32vh, 12.5rem);
+  font-size: clamp(6.5rem, 42vh, 15rem);
+  line-height: 0.95;
+}
+
+.work-overlay.is-rotated .wm-controls {
+  gap: 8px;
 }
 
 .work-overlay.is-rotated .wm-controls .btn {
-  padding: 7px 14px;
-  font-size: 0.82rem;
+  padding: 6px 13px;
+  font-size: 0.8rem;
 }
 
 @media (max-width: 720px) {

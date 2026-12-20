@@ -1,119 +1,121 @@
 <!doctype html>
-<html lang="bn">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#000000" />
-    <title>Eeewm Pomodoro</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <main class="app" aria-label="Pomodoro Timer">
-      <!-- Top Bar: 3 Dates + Analog Clock -->
-      <header class="top-bar">
-        <div class="dates" aria-label="Dates">
-          <div id="dateEn" class="date-line en"></div>
-          <div id="dateBn" class="date-line bn"></div>
-          <div id="dateAr" class="date-line ar"></div>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0c" />
+  <title>Eeewm Pomodoro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>Eeewm Pomodoro</h1>
+      </div>
+      <div class="top-actions">
+        <button id="workModeBtn" type="button" class="btn btn-accent">Work Mode</button>
+      </div>
+    </header>
+
+    <section class="hero-grid">
+      <div class="panel clock-panel">
+        <div class="analog-clock" aria-label="Analog clock">
+          <div id="clockTicks" class="clock-ticks"></div>
+          <span class="clock-brand">EEW</span>
+          <div id="hourHand" class="hand hour-hand"></div>
+          <div id="minuteHand" class="hand minute-hand"></div>
+          <div id="secondHand" class="hand second-hand"></div>
+          <div class="clock-center"></div>
         </div>
-
-        <div class="analog-wrap" aria-label="Analog Clock">
-          <svg id="analogClock" class="analog-clock" viewBox="0 0 120 120" role="img" aria-label="Analog Clock">
-            <defs>
-              <radialGradient id="dialGrad" cx="50%" cy="45%" r="55%">
-                <stop offset="0%" stop-color="#171717" />
-                <stop offset="100%" stop-color="#000000" />
-              </radialGradient>
-            </defs>
-            <circle cx="60" cy="60" r="57" class="clock-bezel" />
-            <circle cx="60" cy="60" r="53.5" class="clock-face" />
-            <g id="clockTicks"></g>
-            <text x="60" y="42" text-anchor="middle" class="clock-brand">EEW</text>
-            <g id="hourHand" class="hand-group">
-              <line x1="60" y1="64" x2="60" y2="33" class="hand hour" />
-            </g>
-            <g id="minuteHand" class="hand-group">
-              <line x1="60" y1="66" x2="60" y2="21" class="hand minute" />
-            </g>
-            <g id="secondHand" class="hand-group">
-              <line x1="60" y1="71" x2="60" y2="15" class="hand second" />
-              <circle cx="60" cy="71" r="1.8" class="second-tail" />
-            </g>
-            <circle cx="60" cy="60" r="4.2" class="center-dot-outer" />
-            <circle cx="60" cy="60" r="1.8" class="center-dot-inner" />
-          </svg>
+        <div class="dates-stack">
+          <p id="dateEn" class="date-line date-en"></p>
+          <p id="dateBn" class="date-line date-bn"></p>
+          <p id="dateAr" class="date-line date-ar"></p>
         </div>
-      </header>
+      </div>
 
-      <!-- Main Pomodoro Timer -->
-      <section class="center-stage">
-        <div id="modeLabel" class="mode">FOCUS</div>
-        <div id="roundLabel" class="round">ROUND: 0</div>
-        <div id="timeDisplay" class="timer">25:00</div>
-
+      <div class="panel timer-panel">
+        <div class="status-row">
+          <span id="modeLabel" class="badge">FOCUS 25M</span>
+          <span id="roundLabel" class="badge badge-muted">ROUND 0</span>
+        </div>
+        <div id="timeDisplay" class="time-display" aria-live="polite">25:00</div>
+        <p id="dailyQuote" class="daily-quote"></p>
         <div class="controls">
-          <button id="toggleBtn" class="btn primary" type="button">Start</button>
-          <button id="modeBtn" class="btn" type="button">5m Break</button>
-          <button id="resetBtn" class="btn ghost" type="button">Reset</button>
+          <button id="toggleBtn" type="button" class="btn btn-primary">Start</button>
+          <button id="modeBtn" type="button" class="btn">5m Break</button>
+          <button id="resetBtn" type="button" class="btn">Reset</button>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Daily Challenge Tracker -->
-      <section class="panel challenge-panel" aria-label="Daily Challenge">
-        <div class="panel-header">
-          <h2 class="panel-title">Take a Challenge</h2>
-          <div id="challengeSummary" class="panel-meta"></div>
+    <section class="panel challenge-panel">
+      <div class="panel-head">
+        <h2>Challenges</h2>
+        <span class="sub">Multiple named challenges (7–30 days)</span>
+      </div>
+      <form id="challengeForm" class="challenge-form">
+        <input
+          id="challengeNameInput"
+          type="text"
+          placeholder="Challenge name (e.g. BCS English)"
+          maxlength="50"
+          required
+        />
+        <select id="challengeDaysInput" aria-label="Challenge duration">
+          <option value="7">7 Days</option>
+          <option value="14">14 Days</option>
+          <option value="21">21 Days</option>
+          <option value="30" selected>30 Days</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Add</button>
+      </form>
+      <div id="challengeList" class="challenge-list"></div>
+    </section>
+
+    <section class="panel calendar-panel">
+      <div class="panel-head">
+        <h2 id="calendarTitle">Calendar</h2>
+        <div class="cal-nav">
+          <button id="prevMonthBtn" type="button" class="btn btn-sm" aria-label="Previous month">Prev</button>
+          <button id="todayBtn" type="button" class="btn btn-sm">Today</button>
+          <button id="nextMonthBtn" type="button" class="btn btn-sm" aria-label="Next month">Next</button>
         </div>
+      </div>
+      <div class="cal-legend">
+        <span class="legend-item"><i class="swatch en"></i>English</span>
+        <span class="legend-item"><i class="swatch bn"></i>Bengali</span>
+        <span class="legend-item"><i class="swatch ar"></i>Hijri</span>
+      </div>
+      <div class="cal-weekdays">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+      <div id="calendarGrid" class="calendar-grid"></div>
+    </section>
+  </main>
 
-        <div id="challengeSetup" class="challenge-setup">
-          <span class="setup-label">চ্যালেঞ্জ সিলেক্ট করুন:</span>
-          <div class="preset-btns">
-            <button class="chip-btn" data-days="7" type="button">7 Days</button>
-            <button class="chip-btn" data-days="14" type="button">14 Days</button>
-            <button class="chip-btn" data-days="21" type="button">21 Days</button>
-            <button class="chip-btn" data-days="30" type="button">30 Days</button>
-          </div>
-        </div>
+  <!-- Fullscreen Focus / Work Mode Overlay -->
+  <section id="workModeOverlay" class="work-overlay" hidden aria-label="Work mode">
+    <div class="work-top-bar">
+      <span id="wmModeLabel" class="badge">FOCUS • AUTO LOOP</span>
+      <div class="work-top-actions">
+        <button id="wmRotateBtn" type="button" class="btn btn-sm">Rotate</button>
+        <button id="exitWorkModeBtn" type="button" class="btn btn-sm">Exit</button>
+      </div>
+    </div>
 
-        <div id="challengeActive" class="challenge-active hidden">
-          <div id="challengeGrid" class="challenge-grid"></div>
-          <div class="challenge-actions">
-            <button id="resetChallengeBtn" class="mini-btn" type="button">Change / Reset Challenge</button>
-          </div>
-        </div>
-      </section>
+    <div class="work-stage">
+      <div id="wmTimeDisplay" class="wm-time-display">25:00</div>
+      <div class="wm-controls">
+        <button id="wmStartBtn" type="button" class="btn btn-primary btn-lg">Start</button>
+        <button id="wmRestartBtn" type="button" class="btn btn-lg">Restart</button>
+        <button id="wmBreakBtn" type="button" class="btn btn-lg">5m Break</button>
+      </div>
+    </div>
+  </section>
 
-      <!-- 3-Language Calendar -->
-      <section class="panel calendar-panel" aria-label="Calendar">
-        <div class="cal-header">
-          <button id="prevMonthBtn" class="cal-nav-btn" type="button" aria-label="Previous Month">‹</button>
-          <div class="cal-title-wrap">
-            <div id="calMonthEn" class="cal-month-en"></div>
-            <div id="calMonthSub" class="cal-month-sub"></div>
-          </div>
-          <button id="nextMonthBtn" class="cal-nav-btn" type="button" aria-label="Next Month">›</button>
-        </div>
-
-        <div class="cal-weekdays">
-          <div>রবি<br /><span>Sun</span></div>
-          <div>সোম<br /><span>Mon</span></div>
-          <div>মঙ্গল<br /><span>Tue</span></div>
-          <div>বুধ<br /><span>Wed</span></div>
-          <div>বৃহ<br /><span>Thu</span></div>
-          <div>শুক্র<br /><span>Fri</span></div>
-          <div>শনি<br /><span>Sat</span></div>
-        </div>
-
-        <div id="calGrid" class="cal-grid"></div>
-
-        <div class="cal-legend">
-          <span class="legend-item"><i class="dot en"></i> English</span>
-          <span class="legend-item"><i class="dot bn"></i> বাংলা</span>
-          <span class="legend-item"><i class="dot ar"></i> আরবি/হিজরি</span>
-        </div>
-      </section>
-    </main>
-
-    <script src="app.js"></script>
-  </body>
+  <script src="app.js"></script>
+</body>
 </html>

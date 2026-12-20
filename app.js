@@ -206,16 +206,9 @@ exitWorkModeBtn.addEventListener("click", async () => {
   playCue("stop");
 });
 
-wmRotateBtn.addEventListener("click", async () => {
+wmRotateBtn.addEventListener("click", () => {
   const rotated = workModeOverlay.classList.toggle("is-rotated");
   wmRotateBtn.textContent = rotated ? "Portrait" : "Rotate";
-  try {
-    if (rotated && screen.orientation && screen.orientation.lock) {
-      await screen.orientation.lock("landscape");
-    } else if (!rotated && screen.orientation && screen.orientation.unlock) {
-      screen.orientation.unlock();
-    }
-  } catch (_) {}
 });
 
 wmStartBtn.addEventListener("click", () => {

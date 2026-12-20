@@ -463,7 +463,7 @@ html, body {
 }
 
 .wm-time-display {
-  font-size: clamp(5rem, 20vw, 11rem);
+  font-size: clamp(5.2rem, 22vw, 12rem);
   font-weight: 800;
   letter-spacing: 0.04em;
   line-height: 1;
@@ -472,26 +472,41 @@ html, body {
 
 .wm-controls {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
   justify-content: center;
 }
 
-/* Manual 90-degree rotate mode for filling phone screen */
+.wm-controls .btn {
+  padding: 8px 16px;
+  font-size: 0.86rem;
+  border-radius: 10px;
+}
+
+/* Fullscreen rotated mode filling phone screen */
+.work-overlay.is-rotated .work-top-bar {
+  opacity: 0.72;
+}
+
 .work-overlay.is-rotated .work-stage {
   transform: rotate(90deg);
-  width: 100vh;
-  height: 100vw;
+  width: 100dvh;
+  height: 100dvw;
   position: fixed;
   left: 50%;
   top: 50%;
-  margin-left: -50vh;
-  margin-top: -50vw;
-  gap: 20px;
+  margin-left: -50dvh;
+  margin-top: -50dvw;
+  gap: 18px;
 }
 
 .work-overlay.is-rotated .wm-time-display {
-  font-size: clamp(4.5rem, 28vh, 10rem);
+  font-size: clamp(5rem, 32vh, 12.5rem);
+}
+
+.work-overlay.is-rotated .wm-controls .btn {
+  padding: 7px 14px;
+  font-size: 0.82rem;
 }
 
 @media (max-width: 720px) {
@@ -503,3 +518,5 @@ html, body {
     padding: 4px 2px;
   }
 }
+
+body.work-mode-active { overflow: hidden; }

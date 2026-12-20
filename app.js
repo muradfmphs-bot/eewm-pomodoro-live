@@ -171,16 +171,33 @@ resetBtn.addEventListener("click", resetCurrentMode);
 modeBtn.addEventListener("click", () => switchModeAndStart(false));
 
 // Work Mode & Rotate Controls
-workModeBtn.addEventListener("click", () => {
+workModeBtn.addEventListener("click", async () => {
   autoLoop = true;
   workModeOverlay.hidden = false;
+  document.body.classList.add("work-mode-active");
+  try {
+    if (document.documentElement.requestFullscreen) {
+      await document.documentElement.requestFullscreen();
+    } else if (document.documentElement.webkitRequestFullscreen) {
+      document.documentElement.webkitRequestFullscreen();
+    }
+  } catch (_) {}
   playCue("start");
   renderTimer();
 });
 
-exitWorkModeBtn.addEventListener("click", () => {
+exitWorkModeBtn.addEventListener("click", async () => {
   workModeOverlay.hidden = true;
   workModeOverlay.classList.remove("is-rotated");
+  wmRotateBtn.textContent = "Rotate";
+  document.body.classList.remove("work-mode-active");
+  try {
+    if (document.fullscreenElement && document.exitFullscreen) {
+      await document.exitFullscreen();
+    } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    }
+  } catch (_) {}
   try {
     if (screen.orientation && screen.orientation.unlock) {
       screen.orientation.unlock();
